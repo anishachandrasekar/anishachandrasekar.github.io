@@ -111,17 +111,32 @@
   .course-item:hover{transform:translateY(-3px);box-shadow:0 16px 34px -20px rgba(20,33,61,0.3);}
   .course-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
   .course-title{font-size:0.88rem;font-weight:500;color:var(--ink);line-height:1.3;}
-  .course-provider{font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;}
+  .course-provider{font-size:0.78rem;color:var(--muted);line-height:1.35;}
   .course-link{flex-shrink:0;color:var(--terracotta);font-weight:700;font-size:0.9rem;line-height:1;text-decoration:none;transition:transform .2s ease;}
   .course-link:hover{transform:translate(2px,-2px);}
   .course-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px;}
   .course-tag{font-size:0.63rem;background:rgba(20,33,61,0.05);border:1px solid var(--line);padding:2px 8px;border-radius:999px;color:var(--ink-soft);}
+  .event-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 56px;}
+  .event-group h4{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;color:var(--ink);background:var(--cream-dim);margin:0 0 6px;padding:11px 16px;border-radius:8px;}
+  .event-count{display:none;}
+  .event-group ul{list-style:none;padding:0;margin:0;}
+  .event-group li{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);}
+  .event-group li:last-child{border-bottom:none;}
+  .event-row-main{flex:1;min-width:0;}
+  .event-row-title{display:block;font-size:0.88rem;font-weight:500;color:var(--ink);line-height:1.35;}
+  .event-row-meta{display:block;font-size:0.72rem;color:var(--muted);margin-top:3px;}
+  .event-role{flex-shrink:0;font-size:0.63rem;font-weight:600;background:var(--ink);border:1px solid var(--ink);color:#fff;padding:2px 9px;border-radius:999px;white-space:nowrap;margin-top:1px;}
+  .event-groups:not(.expanded) .event-group li.extra{display:none;}
+  .event-groups:not(.expanded) .event-group li.edge{border-bottom:none;}
+  .events-toggle{background:none;border:none;cursor:pointer;color:var(--terracotta);font-weight:600;font-size:0.86rem;padding:0;margin-top:24px;display:inline-flex;align-items:center;gap:6px;font-family:inherit;}
+  .events-toggle:hover{text-decoration:underline;}
+  @media(max-width:768px){ .event-groups{grid-template-columns:1fr;} }
   @media(max-width:900px){ .course-list{grid-template-columns:repeat(2,1fr);} }
   @media(max-width:480px){ .course-list{grid-template-columns:1fr;} }
   @media(max-width:768px){
     .skills-panel-wrap{grid-template-columns:1fr;border-top:none;}
     .skills-list{flex-direction:row;flex-wrap:wrap;border-right:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-    .skills-list-item{width:auto;border-bottom:none;padding:12px 16px;}
+    .skills-list-item{width:100%;border-bottom:none;padding:12px 16px;}
     .skills-detail{padding:24px 0 0;}
   }
 
@@ -129,7 +144,7 @@
   .highlights-head{margin-bottom:56px;}
   .highlights-head .eyebrow{margin-left:-32px;}
   .highlights-head p{color:var(--muted);font-size:1.02rem;}
-  .highlight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:44px 40px;}
+  .highlight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px;align-items:start;}
   .highlight-card{}
   .highlight-thumb{width:100%;height:200px;border-radius:6px;overflow:hidden;margin-bottom:22px;position:relative;}
   .highlight-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
@@ -148,6 +163,9 @@
   .highlight-panel li{font-size:0.98rem;color:var(--text);line-height:1.6;margin-bottom:8px;}
   .highlight-panel li:last-child{margin-bottom:0;}
   .highlight-body a.inline-link{color:var(--terracotta);text-decoration:underline;font-weight:500;}
+  @media(max-width:1000px){
+    .highlight-grid{grid-template-columns:repeat(2,1fr);gap:40px 28px;}
+  }
   @media(max-width:700px){
     .highlight-grid{grid-template-columns:1fr;gap:36px;}
     .highlight-thumb{height:200px;}
@@ -193,7 +211,7 @@
     <div class="hero-card reveal">
       <div class="hero-inner">
         <h1>Hi, I'm Anisha.</h1>
-        <p>I'm a digital transformation and programme design specialist with 3+ years' experience improving how organisations operate, across SaaS, government and financial services.</p>
+        <p>I'm a digital transformation and programme design specialist with 3+ years of experience in helping organisations drive adoption, build capability and deliver measurable social impact.</p>
         <div class="hero-ctas">
           <a href="#about" class="btn btn-primary">About me →</a>
           <a href="#contact" class="btn btn-ghost-dark">Get in touch</a>
@@ -335,6 +353,17 @@
         </div>
         <div class="course-item">
           <div class="course-header">
+            <span class="course-title">AI and Digital Transformation in Government</span>
+            <a class="course-link" href="certificate-oxford-ai-digital-transformation.pdf" target="_blank" rel="noopener" aria-label="View credential">↗</a>
+          </div>
+          <span class="course-provider">University of Oxford - Saïd Business School</span>
+          <div class="course-tags">
+            <span class="course-tag">Responsible AI</span>
+            <span class="course-tag">Inclusive Service Design</span>
+          </div>
+        </div>
+        <div class="course-item">
+          <div class="course-header">
             <span class="course-title">Claude 101</span>
             <a class="course-link" href="https://verify.skilljar.com/c/3w2379qr5ngm" target="_blank" rel="noopener" aria-label="View credential">↗</a>
           </div>
@@ -353,6 +382,17 @@
           <div class="course-tags">
             <span class="course-tag">AI Safety</span>
             <span class="course-tag">AI Governance</span>
+          </div>
+        </div>
+        <div class="course-item">
+          <div class="course-header">
+            <span class="course-title">Future of AI</span>
+            <a class="course-link" href="https://bluedot.org/certification?id=reciB4UvURSL1R8DY" target="_blank" rel="noopener" aria-label="View credential">↗</a>
+          </div>
+          <span class="course-provider">BlueDot Impact</span>
+          <div class="course-tags">
+            <span class="course-tag">Emerging Technology</span>
+            <span class="course-tag">AI &amp; Society</span>
           </div>
         </div>
         <div class="course-item">
@@ -414,6 +454,52 @@
     </div>
 
     <div class="tools-block reveal">
+      <h3>Events &amp; Conferences</h3>
+      <div class="event-groups">
+        <div class="event-group">
+          <h4>Digital, AI &amp; Public Sector Innovation <span class="event-count">7</span></h4>
+          <ul>
+            <li><div class="event-row-main"><span class="event-row-title">AI for Impact Community Labs</span><span class="event-row-meta">Cognizant &amp; American Chamber of Commerce · Singapore · Nov 2026</span></div><span class="event-role">Mentor</span></li>
+            <li><div class="event-row-main"><span class="event-row-title">Hack for Humanity</span><span class="event-row-meta">Singapore AI Association (SAIA) · Singapore · Sep 2026</span></div><span class="event-role">Participant</span></li>
+            <li class="edge"><div class="event-row-main"><span class="event-row-title">Inclusive Innovation in Health Challenge: Hackney and Tower Hamlets</span><span class="event-row-meta">Impact Hub London · London · Nov 2023</span></div><span class="event-role">Participant</span></li>
+            <li class="extra"><div class="event-row-main"><span class="event-row-title">Baked in, not bolted on: Local Authorities embedding digital inclusion</span><span class="event-row-meta">Good Things Foundation · Online · Oct 2025</span></div></li>
+            <li class="extra"><div class="event-row-main"><span class="event-row-title">Tower Hamlets Staff Conference and Awards</span><span class="event-row-meta">London Borough of Tower Hamlets · London · Jul 2025</span></div></li>
+            <li class="extra"><div class="event-row-main"><span class="event-row-title">Governing Urban Data for the Public Interest</span><span class="event-row-meta">UCL Institute for Innovation and Public Purpose · London · Mar 2024</span></div></li>
+            <li class="extra"><div class="event-row-main"><span class="event-row-title">Public Sector Innovation Conference</span><span class="event-row-meta">Digital Leaders · London · Mar 2024</span></div></li>
+          </ul>
+        </div>
+        <div class="event-group">
+          <h4>Policy, Society &amp; Community <span class="event-count">5</span></h4>
+          <ul>
+            <li><div class="event-row-main"><span class="event-row-title">Bangla Beats: Victory Day Celebration</span><span class="event-row-meta">Swadhinata Trust · London · Dec 2025</span></div><span class="event-role">Emcee</span></li>
+            <li><div class="event-row-main"><span class="event-row-title">#MeToo and the Politics of Transnational Feminism</span><span class="event-row-meta">NYU Center for the Study of Gender and Sexuality · New York · Mar 2026</span></div></li>
+            <li class="edge"><div class="event-row-main"><span class="event-row-title">Lessons from 1997: Making Policy for Downing Street</span><span class="event-row-meta">Labour History Group · London · Apr 2024</span></div></li>
+            <li class="extra"><div class="event-row-main"><span class="event-row-title">From Research to Policy: Where Next for the UK Economy</span><span class="event-row-meta">UK in a Changing Europe · London · Jan 2024</span></div></li>
+            <li class="extra"><div class="event-row-main"><span class="event-row-title">Housing Struggles in London: Linking the Global and the Local</span><span class="event-row-meta">Institute for the Humanities and Social Sciences · London · Sep 2023</span></div></li>
+          </ul>
+        </div>
+        <div class="event-group">
+          <h4>Climate &amp; Sustainable Finance <span class="event-count">5</span></h4>
+          <ul>
+            <li><div class="event-row-main"><span class="event-row-title">AlterCOP Climate Week</span><span class="event-row-meta">AlterCOP · Singapore · Nov 2026</span></div><span class="event-role">Volunteer</span></li>
+            <li><div class="event-row-main"><span class="event-row-title">AlterCOP Nature Week</span><span class="event-row-meta">AlterCOP · Singapore · Oct 2026</span></div><span class="event-role">Volunteer</span></li>
+            <li class="edge"><div class="event-row-main"><span class="event-row-title">The Kindness of People to Face the Climate Crisis in Bangladesh Together</span><span class="event-row-meta">Swadhinata Trust · London · Nov 2025</span></div><span class="event-role">Emcee</span></li>
+            <li class="extra"><div class="event-row-main"><span class="event-row-title">Emerging Economies Climate Report 2023 Launch</span><span class="event-row-meta">British International Investment · London · Mar 2024</span></div></li>
+            <li class="extra"><div class="event-row-main"><span class="event-row-title">The Role of Green Finance in Delivering Southeast Asia's Sustainability Goals</span><span class="event-row-meta">Asia House · Online · Sep 2021</span></div></li>
+          </ul>
+        </div>
+        <div class="event-group">
+          <h4>Occupational Safety &amp; Health <span class="event-count">2</span></h4>
+          <ul>
+            <li><div class="event-row-main"><span class="event-row-title">The Health and Safety Event Asia</span><span class="event-row-meta">Institution of Occupational Safety and Health (IOSH) · Singapore · Nov 2026</span></div></li>
+            <li><div class="event-row-main"><span class="event-row-title">40th APOSHO Conference</span><span class="event-row-meta">Asia-Pacific Occupational Safety and Health Organisation (APOSHO) · Kuala Lumpur · Oct 2026</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <button type="button" class="events-toggle" aria-expanded="false" data-total="19">Show all 19 events <span aria-hidden="true">↓</span></button>
+    </div>
+
+    <div class="tools-block reveal">
       <h3>Languages</h3>
       <div class="tag-row">
         <span class="tag">English</span>
@@ -434,7 +520,7 @@
 
     <div class="highlight-grid">
       <div class="highlight-card">
-        <div class="highlight-thumb"><img src="highlight-nurse-onboarding.jpg" alt="Healthcare onboarding platform" loading="lazy"></div>
+        <div class="highlight-thumb"><img src="highlight-nurse-training.jpg" alt="Nurses at a hospital training session" loading="lazy"></div>
         <div class="highlight-body">
           <span class="tag-label">AcuiZen Technologies</span>
           <h3>Cut Onboarding Costs by 40% by Digitalising Nurse Training</h3>
@@ -449,7 +535,7 @@
         <div class="highlight-thumb"><img src="highlight-hackathon.jpg" alt="AcuiZen-KBA hackathon win" loading="lazy"></div>
         <div class="highlight-body">
           <span class="tag-label">AcuiZen Technologies</span>
-          <h3>Won First Prize at Learning Innovation Hackathon</h3>
+          <h3>Won First Prize at a Learning Innovation Hackathon</h3>
           <button class="highlight-toggle" aria-expanded="false"><span class="highlight-icon">+</span> Read more</button>
           <div class="highlight-panel">
             <p>At AcuiZen Technologies, I was part of the AcuiZen-KBA team that won First Prize at the Mobile Learning Innovation Day, hosted by iN.LAB (an initiative of SkillsFuture Singapore), for a digital training solution that improved safety standards across the maritime industry.</p>
@@ -488,7 +574,8 @@
           <h3>Trustee of a Children's Charity</h3>
           <button class="highlight-toggle" aria-expanded="false"><span class="highlight-icon">+</span> Read more</button>
           <div class="highlight-panel">
-            <p>As a trustee of Shadwell Community Project, a child-led adventure playground and community space in East London, I sat on the board responsible for its governance, financial oversight and strategic direction. That included scrutinising budgets, contributing to fundraising strategy and updating key organisational policies.</p>
+            <p>As a trustee of Shadwell Community Project, a child-led adventure playground and community space in East London, I sat on the board responsible for its governance, financial oversight and strategic direction. That included scrutinising budgets, updating key organisational policies and contributing to fundraising strategy, including a marathon day fundraiser, which raised £5,900 for the playground.</p>
+            <p><a class="inline-link" href="https://www.bbc.co.uk/programmes/m002kfpq" target="_blank" rel="noopener">Click here to hear the playground featured on BBC Radio 4's ‘The Three Ages of Childhood’.</a></p>
           </div>
         </div>
       </div>
@@ -497,7 +584,7 @@
         <div class="highlight-thumb"><img src="highlight-bookclub.jpg" alt="Book club pilot" loading="lazy"></div>
         <div class="highlight-body">
           <span class="tag-label">London Borough of Tower Hamlets</span>
-          <h3>Launched Inclusive Book Club Pilot</h3>
+          <h3>Launched an Inclusive Book Club Pilot</h3>
           <button class="highlight-toggle" aria-expanded="false"><span class="highlight-icon">+</span> Read more</button>
           <div class="highlight-panel">
             <p>I launched an eight-week book club pilot for adults with learning disabilities at a London council library, in partnership with Books Beyond Words and Tower Project. I then wrote an independent evaluation report on the pilot, with recommendations that fed directly into the council's approach to more inclusive services.</p>
@@ -524,7 +611,7 @@
           <h3>Helped Deliver a 27-Event Literary Festival</h3>
           <button class="highlight-toggle" aria-expanded="false"><span class="highlight-icon">+</span> Read more</button>
           <div class="highlight-panel">
-            <p>As part of the Idea Store team, I helped organise the 2025 Writeidea Festival, a free three-day programme of author talks at Tower Hamlets Town Hall, featuring speakers including Ash Sarkar, Robin Ince, Map Men and Peter Apps. I managed event-day logistics and attendee registration, and hosted author sessions and Q&amp;As.</p>
+            <p>As part of the Idea Store team, I helped organise the 2025 WriteIdea Festival, a free three-day programme of author talks in East London, featuring speakers such as Ash Sarkar, Robin Ince, Map Men and Peter Apps. I managed event-day logistics and attendee registration, and hosted author sessions and Q&amp;As.</p>
           </div>
         </div>
       </div>
@@ -533,11 +620,11 @@
         <div class="highlight-thumb"><img src="highlight-wlb.jpg" alt="Women's Livelihood Bond 4 Climate" loading="lazy"></div>
         <div class="highlight-body">
           <span class="tag-label">Impact Investment Exchange</span>
-          <h3>Women's Livelihood Bond™ 4 Climate Campaign</h3>
+          <h3>Increased Engagement by 45% for a $30M Climate Bond Campaign</h3>
           <button class="highlight-toggle" aria-expanded="false"><span class="highlight-icon">+</span> Read more</button>
           <div class="highlight-panel">
             <p>At Impact Investment Exchange, I worked on stakeholder communications and a digital engagement campaign for the Women's Livelihood Bond™ 4 Climate, a $30 million sustainable finance instrument backed by governments and global investors. I led content production, including social media, videos, newsletters, press releases and visual assets, increasing engagement by 45%.</p>
-            <p>More on the bond is here: <a class="inline-link" href="https://wlb.iixglobal.com/wlb-4/" target="_blank" rel="noopener">wlb.iixglobal.com/wlb-4</a>.</p>
+            <p><a class="inline-link" href="https://wlb.iixglobal.com/wlb-4/" target="_blank" rel="noopener">Click here for more information on the bond.</a></p>
           </div>
         </div>
       </div>
@@ -559,7 +646,7 @@
         <div class="highlight-thumb"><img src="highlight-ing.jpg" alt="ING Benelux sustainability campaign" loading="lazy"></div>
         <div class="highlight-body">
           <span class="tag-label">ING's Student Advisory Team</span>
-          <h3>Benelux Sustainability Campaign for Microbusinesses</h3>
+          <h3>Designed an In-App Sustainability Campaign Reaching 500,000 Microbusinesses</h3>
           <button class="highlight-toggle" aria-expanded="false"><span class="highlight-icon">+</span> Read more</button>
           <div class="highlight-panel">
             <p>As part of ING's Sustainability Advisory Team, I designed the content and targeting logic for an in-app sustainability campaign reaching 500,000 microbusinesses across the Benelux region. Through tracking engagement, I developed recommendations on driving sustainable practices among the bank's clients and presented them to 40+ senior stakeholders.</p>
@@ -595,7 +682,7 @@
       <div class="detail-row"><span>Email</span><span>anisha2221b@gmail.com</span></div>
       <div class="detail-row"><span>Work Authorisation</span><span>Orientation Year Visa</span></div>
       <div class="detail-row"><span>Relocating to</span><span>The Netherlands</span></div>
-      <div class="detail-row wide"><span>Seeking Roles In</span><span>Technology &amp; Digital Transformation, AI Policy &amp; Digital Adoption, Social Impact &amp; Innovation, Pensions &amp; Retirement, Sustainability, ESG &amp; Impact Investing, Strategy &amp; Social Impact Consulting, Healthcare Innovation &amp; HealthTech, Public Policy &amp; Applied Research, Programme Management</span></div>
+      <div class="detail-row wide"><span>Seeking Roles In</span><span>Programme Management, Technology &amp; Digital Transformation, AI Policy &amp; Digital Adoption, Social Impact &amp; Innovation, Pensions &amp; Retirement, Sustainability, ESG &amp; Impact Investing, Strategy &amp; Social Impact Consulting, Healthcare Innovation &amp; HealthTech, Public Policy &amp; Applied Research, Occupational Health &amp; Safety</span></div>
     </div>
   </div>
 </section>
@@ -670,6 +757,46 @@
       btn.lastChild.textContent = expanded ? ' Read less' : ' Read more';
     });
   });
+
+  (function () {
+    const rankOf = () => 0;
+    let total = 0;
+    document.querySelectorAll('.event-group').forEach(g => {
+      const ul = g.querySelector('ul');
+      if (!ul) return;
+      const items = [...ul.children].map((li, i) => {
+        const r = li.querySelector('.event-role');
+        return { li, i, role: !!r, rank: r ? rankOf(r.textContent) : 2 };
+      });
+      items.sort((a, b) => a.rank - b.rank || a.i - b.i);
+      items.forEach(o => ul.appendChild(o.li));
+      const visible = 3;
+      items.forEach((o, idx) => {
+        o.li.classList.remove('extra', 'edge');
+        if (items.length > visible) {
+          if (idx === visible - 1) o.li.classList.add('edge');
+          if (idx >= visible) o.li.classList.add('extra');
+        }
+      });
+      total += items.length;
+    });
+    const t = document.querySelector('.events-toggle');
+    if (t) {
+      t.dataset.total = total;
+      t.innerHTML = 'Show all ' + total + ' events <span aria-hidden="true">↓</span>';
+      if (!document.querySelector('.event-group li.extra')) t.style.display = 'none';
+    }
+  })();
+
+  const eventsToggle = document.querySelector('.events-toggle');
+  if (eventsToggle) {
+    const eventGroups = document.querySelector('.event-groups');
+    eventsToggle.addEventListener('click', () => {
+      const open = eventGroups.classList.toggle('expanded');
+      eventsToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      eventsToggle.innerHTML = (open ? 'Show fewer' : 'Show all ' + eventsToggle.dataset.total + ' events') + ' <span aria-hidden="true">' + (open ? '↑' : '↓') + '</span>';
+    });
+  }
 
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
